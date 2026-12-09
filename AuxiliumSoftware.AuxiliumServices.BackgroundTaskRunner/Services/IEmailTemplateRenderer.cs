@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services
+namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services
 {
     public interface IEmailTemplateRenderer
     {
