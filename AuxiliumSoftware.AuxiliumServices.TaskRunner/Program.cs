@@ -141,6 +141,7 @@ builder.Services.AddHttpClient();
 
 builder.Services.AddScoped<IMetricCollector, HostResourceCollector>();
 builder.Services.AddScoped<IMetricCollector, LfsCollector>();
+// builder.Services.AddScoped<IMetricCollector, BusinessMetricsCollector>();
 builder.Services.AddSingleton<IMetricCollector, DatabaseStatusCollector>();
 builder.Services.AddSingleton<IMetricCollector, RabbitMqCollector>();
 
