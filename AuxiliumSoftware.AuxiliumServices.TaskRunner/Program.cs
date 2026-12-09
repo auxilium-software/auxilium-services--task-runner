@@ -1,7 +1,4 @@
-﻿using AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.BackgroundServices;
-using AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services;
-using AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services.Implementations;
-using AuxiliumSoftware.AuxiliumServices.Common.Configuration.Sections.Databases;
+﻿using AuxiliumSoftware.AuxiliumServices.Common.Configuration.Sections.Databases;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators;
 using AuxiliumSoftware.AuxiliumServices.Common.Messaging;
@@ -13,6 +10,9 @@ using AuxiliumSoftware.AuxiliumServices.Common.Metrics.Sinks;
 using AuxiliumSoftware.AuxiliumServices.Common.Metrics.Workers;
 using AuxiliumSoftware.AuxiliumServices.Common.Services;
 using AuxiliumSoftware.AuxiliumServices.Common.Services.Implementations;
+using AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices;
+using AuxiliumSoftware.AuxiliumServices.TaskRunner.Services;
+using AuxiliumSoftware.AuxiliumServices.TaskRunner.Services.Implementations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -141,6 +141,7 @@ builder.Services.AddHttpClient();
 
 builder.Services.AddScoped<IMetricCollector, HostResourceCollector>();
 builder.Services.AddScoped<IMetricCollector, LfsCollector>();
+// builder.Services.AddScoped<IMetricCollector, BusinessMetricsCollector>();
 builder.Services.AddSingleton<IMetricCollector, DatabaseStatusCollector>();
 builder.Services.AddSingleton<IMetricCollector, RabbitMqCollector>();
 

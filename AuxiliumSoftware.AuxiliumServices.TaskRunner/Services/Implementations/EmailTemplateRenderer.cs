@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using AuxiliumSoftware.AuxiliumServices.TaskRunner.Services;
+using Microsoft.Extensions.Logging;
 using Scriban;
 using Scriban.Runtime;
 using System;
@@ -8,7 +9,7 @@ using System.Net;
 using System.Reflection;
 using System.Text.Json;
 
-namespace AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services.Implementations
+namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services.Implementations
 {
     public class EmailTemplateRenderer : IEmailTemplateRenderer
     {

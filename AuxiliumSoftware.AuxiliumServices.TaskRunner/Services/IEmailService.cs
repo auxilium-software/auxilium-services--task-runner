@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services
+namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services
 {
     public interface IEmailService
     {

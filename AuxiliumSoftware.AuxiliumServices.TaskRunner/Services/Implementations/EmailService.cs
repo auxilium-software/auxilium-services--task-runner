@@ -1,5 +1,6 @@
 ﻿using AuxiliumSoftware.AuxiliumServices.Common.Configuration;
 using AuxiliumSoftware.AuxiliumServices.Common.Configuration.Sections;
+using AuxiliumSoftware.AuxiliumServices.TaskRunner.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
@@ -8,7 +9,7 @@ using System.Net;
 using System.Net.Mail;
 using System.Text;
 
-namespace AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services.Implementations
+namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services.Implementations
 {
     public class EmailService : IEmailService
     {

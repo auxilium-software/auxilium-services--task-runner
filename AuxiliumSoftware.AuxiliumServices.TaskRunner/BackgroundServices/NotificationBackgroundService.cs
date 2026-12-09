@@ -1,10 +1,10 @@
-﻿using AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.Services;
-using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework;
+﻿using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels;
 using AuxiliumSoftware.AuxiliumServices.Common.Messaging.Interfaces;
 using AuxiliumSoftware.AuxiliumServices.Common.Messaging.Models;
 using AuxiliumSoftware.AuxiliumServices.Common.Services;
 using AuxiliumSoftware.AuxiliumServices.Common.Utilities;
+using AuxiliumSoftware.AuxiliumServices.TaskRunner.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -14,7 +14,7 @@ using RabbitMQ.Client.Events;
 using System.Text;
 using System.Text.Json;
 
-namespace AuxiliumSoftware.AuxiliumServices.BackgroundTaskRunner.BackgroundServices
+namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices
 {
     public class NotificationBackgroundService : BackgroundService
     {
