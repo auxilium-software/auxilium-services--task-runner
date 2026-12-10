@@ -128,5 +128,14 @@
 
   "You will be prompted to set a new password the next time you log in.": {
     "cy-GB": ""
+  },
+  "Account Deletion Request": {
+    "cy-GB": ""
+  },
+  "A client has asked for their account to be deleted. Please review the request in the portal and follow up with them before anything is deleted.": {
+    "cy-GB": ""
+  },
+  "A client has asked for their account to be deleted": {
+    "cy-GB": ""
   }
 }
