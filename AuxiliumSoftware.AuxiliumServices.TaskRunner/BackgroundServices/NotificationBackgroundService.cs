@@ -1,5 +1,6 @@
 ﻿using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels;
+using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators;
 using AuxiliumSoftware.AuxiliumServices.Common.Messaging.Interfaces;
 using AuxiliumSoftware.AuxiliumServices.Common.Messaging.Models;
 using AuxiliumSoftware.AuxiliumServices.Common.Services;
@@ -174,6 +175,7 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices
             var db = scope.ServiceProvider.GetRequiredService<AuxiliumDbContext>();
             var templateRenderer = scope.ServiceProvider.GetRequiredService<IEmailTemplateRenderer>();
             var emailService = scope.ServiceProvider.GetRequiredService<IEmailService>();
+            var systemSettings = scope.ServiceProvider.GetRequiredService<ISystemSettingsService>();
 
             var targetUser = await db.Users
                 .AsNoTracking()
@@ -189,6 +191,7 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices
 
             var locale = targetUser.LanguagePreference ?? "en-GB";
             message.TemplateData.TryAdd("display_name", targetUser.FullName ?? targetUser.EmailAddress);
+            await AddBrandingAsync(systemSettings, message.TemplateData, cancellationToken);
 
             var htmlBody = templateRenderer.Render(message.TemplateName, locale, message.TemplateData);
             var txtBody = "Emails are currently not supported in plain text format.";
@@ -227,6 +230,41 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices
             _logger.LogInformation(
                 "Email sent to {To} via template '{Template}' (locale: {Locale}, message {MessageId})",
                 targetUser.EmailAddress, message.TemplateName, locale, rabbitMessageId);
+        }
+
+        private async Task AddBrandingAsync(ISystemSettingsService systemSettings, Dictionary<string, string> templateData, CancellationToken cancellationToken)
+        {
+            async Task<string?> ReadSetting(SystemSettingKeyEnum key)
+            {
+                try
+                {
+                    var value = await systemSettings.GetStringAsync(key, cancellationToken);
+                    return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Couldn't read {Key} for email branding, leaving it out", key);
+                    return null;
+                }
+            }
+
+            void AddIfSet(string name, string? value)
+            {
+                if (!string.IsNullOrEmpty(value))
+                    templateData.TryAdd(name, value);
+            }
+
+            var instanceName = await ReadSetting(SystemSettingKeyEnum.Instance_Branding_Name);
+            var portalUrl = (await ReadSetting(SystemSettingKeyEnum.Instance_Navigation_PortalBaseUrl))?.TrimEnd('/');
+            var logo = await ReadSetting(SystemSettingKeyEnum.Instance_Branding_LogoContrastRelativePath);
+
+            AddIfSet("instance_name", instanceName ?? "Auxilium");
+            AddIfSet("portal_url", portalUrl);
+            if (portalUrl != null && logo != null)
+            {
+                AddIfSet("logo_url", $"{portalUrl}/Static/Images/Logos/{logo}");
+            }
+            AddIfSet("help_email", await ReadSetting(SystemSettingKeyEnum.Instance_Contacts_GeneralEnquiries_EmailAddress));
         }
 
         private async Task LogFailedActionAsync(

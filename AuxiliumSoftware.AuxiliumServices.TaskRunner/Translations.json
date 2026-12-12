@@ -1,141 +1,122 @@
 {
-  "A password reset has been requested for your account. Click the button below to set a new password:": {
+  "A client has asked for their account to be deleted": {
     "cy-GB": ""
   },
-  "A New Client Has Registered": {
+  "A new client has onboarded": {
     "cy-GB": ""
   },
-  "A new client has signed up to the portal. Their details are available below - please review and assign a case worker as appropriate.": {
-    "cy-GB": ""
-  },
-  "An account has been created for you. To get started, click the button below to set your password:": {
-    "cy-GB": ""
-  },
-  "An administrator has required you to change your password.": {
-    "cy-GB": ""
-  },
-  "Auxilium": {
-    "cy-GB": ""
-  },
-
-
-
-
-
-  "Client User ID": {
-    "cy-GB": ""
-  },
-
-
-
-
-
-  "For your security, client details are not included in this email. Please log in to the portal to view them.": {
-    "cy-GB": ""
-  },
-
-
-
-
-
-  "Hi": {
-    "cy-GB": ""
-  },
-
-
-
-
-
-  "If the button above doesn't work, copy and paste this link into your browser:": {
-    "cy-GB": ""
-  },
-  "If you did not expect this, please contact your administrator.": {
-    "cy-GB": ""
-  },
-  "If you did not request this, you can safely ignore this email. Your password will not be changed.": {
-    "cy-GB": ""
-  },
-  "If you need help, contact your system administrator.": {
-    "cy-GB": ""
-  },
-
-
-
-
-
-  "New Client Registration": {
-    "cy-GB": ""
-  },
-
-
-
-
-
   "Password Change Required": {
     "cy-GB": ""
   },
   "Password Reset": {
     "cy-GB": ""
   },
-
-
-
-
-
-  "Reset Password": {
+  "Your Account Has Been Created": {
     "cy-GB": ""
   },
-
-
-
-
-
-  "Set Password": {
+  "Set up your account": {
     "cy-GB": ""
   },
-
-
-
-
-
-  "This is an automated message - please do not reply to this email.": {
+  "Set a password to start using {instance}.": {
     "cy-GB": ""
   },
-
-  "This link will expire in {hours} hours.": {
+  "Hi {name},": {
     "cy-GB": ""
   },
-
-
-
-
-
-  "View Client in Portal": {
+  "An account has been made for you on {instance}. To start using it, set a password.": {
     "cy-GB": ""
   },
-
-
-
-
-
-  "Welcome to Auxilium": {
+  "Set your password": {
     "cy-GB": ""
   },
-
-
-
-
-
-  "You will be prompted to set a new password the next time you log in.": {
+  "This link can only be used once, and expires in {hours} hours.": {
     "cy-GB": ""
   },
-  "Account Deletion Request": {
+  "Weren't expecting this? You can ignore this email.": {
     "cy-GB": ""
   },
-  "A client has asked for their account to be deleted. Please review the request in the portal and follow up with them before anything is deleted.": {
+  "If the button doesn't work, copy this link into your browser:": {
     "cy-GB": ""
   },
-  "A client has asked for their account to be deleted": {
+  "Please review the request and follow up with them before anything is deleted.": {
+    "cy-GB": ""
+  },
+  "A client has asked for their account to be deleted. Please review the request and follow up with them before anything is deleted.": {
+    "cy-GB": ""
+  },
+  "Client user ID": {
+    "cy-GB": ""
+  },
+  "View client": {
+    "cy-GB": ""
+  },
+  "To keep clients' information safe, their details aren't included in emails. Log in to the portal to see them.": {
+    "cy-GB": ""
+  },
+  "A new client has signed up": {
+    "cy-GB": ""
+  },
+  "Please review their details and assign a case worker.": {
+    "cy-GB": ""
+  },
+  "A new client has signed up through the portal. Please review their details and assign a case worker.": {
+    "cy-GB": ""
+  },
+  "You need to change your password": {
+    "cy-GB": ""
+  },
+  "You'll be asked to choose a new password the next time you log in.": {
+    "cy-GB": ""
+  },
+  "An administrator has asked you to change your password.": {
+    "cy-GB": ""
+  },
+  "Log in": {
+    "cy-GB": ""
+  },
+  "If you weren't expecting this, please get in touch with us.": {
+    "cy-GB": ""
+  },
+  "One extra step when you next log in": {
+    "cy-GB": ""
+  },
+  "We're upgrading how passwords are stored. There's nothing to do until you next log in.": {
+    "cy-GB": ""
+  },
+  "We're upgrading how passwords are stored on {instance}. The next time you log in, you'll be asked to enter your current password once more. That's all you need to do.": {
+    "cy-GB": ""
+  },
+  "You don't need to choose a new password, and you'll only be asked once.": {
+    "cy-GB": ""
+  },
+  "Reset your password": {
+    "cy-GB": ""
+  },
+  "Use this link to choose a new password for {instance}.": {
+    "cy-GB": ""
+  },
+  "We've had a request to reset the password for your {instance} account.": {
+    "cy-GB": ""
+  },
+  "Choose a new password": {
+    "cy-GB": ""
+  },
+  "Setting a new password signs you out on all your devices.": {
+    "cy-GB": ""
+  },
+  "Didn't ask for this?": {
+    "cy-GB": ""
+  },
+  "You can ignore this email. Your password won't change unless you use the link.": {
+    "cy-GB": ""
+  },
+  "Need help? Email {email}.": {
+    "cy-GB": ""
+  },
+  "This email was sent automatically, so please don't reply to it.": {
+    "cy-GB": ""
+  },
+  "Go to the portal": {
     "cy-GB": ""
   }
 }

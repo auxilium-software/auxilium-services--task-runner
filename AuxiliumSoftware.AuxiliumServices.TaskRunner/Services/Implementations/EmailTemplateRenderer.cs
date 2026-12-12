@@ -13,6 +13,9 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services.Implementations
 {
     public class EmailTemplateRenderer : IEmailTemplateRenderer
     {
+        private const string StylesTemplateName = "_Styles";
+        private const string LayoutTemplateName = "_Layout";
+
         private readonly ILogger<EmailTemplateRenderer> _logger;
         private readonly Assembly _assembly;
         private readonly string _assemblyName;
@@ -30,14 +33,53 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services.Implementations
 
         public string Render(string templateName, string locale, Dictionary<string, string> data)
         {
-            var resourceName = $"{_assemblyName}.Templates.Emails.{templateName}.html";
-            var templateText = ReadResource(resourceName);
+            var globals = new ScriptObject();
 
-            if (templateText == null)
+            globals.Import("t", new Func<string, string>(key => Translate(key, locale)));
+
+            foreach (var (key, value) in data)
+            {
+                globals.Add(key, WebUtility.HtmlEncode(value));
+            }
+
+            globals.Add("locale", locale);
+
+            if (RenderPart(StylesTemplateName, globals) == null)
+            {
+                _logger.LogWarning("Shared email styles '{Name}' not found, emails will be unstyled", StylesTemplateName);
+            }
+
+            var body = RenderPart(templateName, globals);
+            if (body == null)
             {
                 _logger.LogWarning("Template '{Name}' not found as embedded resource '{Resource}'",
-                    templateName, resourceName);
+                    templateName, ResourceNameFor(templateName));
                 return $"<p>{WebUtility.HtmlEncode(data.GetValueOrDefault("body", ""))}</p>";
+            }
+
+            globals.SetValue("body", body, true);
+
+            var document = RenderPart(LayoutTemplateName, globals);
+            if (document == null)
+            {
+                _logger.LogWarning("Email layout '{Name}' not found, sending '{Template}' without it", LayoutTemplateName, templateName);
+                return body;
+            }
+
+            return document;
+        }
+
+        public string TranslateSubject(string subject, string locale)
+        {
+            return Translate(subject, locale);
+        }
+
+        private string? RenderPart(string templateName, ScriptObject globals)
+        {
+            var templateText = ReadResource(ResourceNameFor(templateName));
+            if (templateText == null)
+            {
+                return null;
             }
 
             var template = Template.Parse(templateText);
@@ -49,29 +91,15 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.Services.Implementations
                 throw new InvalidOperationException($"Template '{templateName}' has parse errors");
             }
 
-            var scriptObject = new ScriptObject();
-
-            // register t() - looks up the locale, falls back to the key itself (which is English)
-            scriptObject.Import("t", new Func<string, string>(key => Translate(key, locale)));
-
-            // add template variables (html-encoded)
-            foreach (var (key, value) in data)
-            {
-                scriptObject.Add(key, WebUtility.HtmlEncode(value));
-            }
-
-            // expose locale for the <html lang=""> attribute
-            scriptObject.Add("locale", locale);
-
             var context = new TemplateContext();
-            context.PushGlobal(scriptObject);
+            context.PushGlobal(globals);
 
             return template.Render(context);
         }
 
-        public string TranslateSubject(string subject, string locale)
+        private string ResourceNameFor(string templateName)
         {
-            return Translate(subject, locale);
+            return $"{_assemblyName}.Templates.Emails.{templateName}.html";
         }
 
         private string Translate(string key, string locale)
