@@ -109,6 +109,8 @@ builder.Services.AddRabbitMqCore(rabbitConfig);
 
 // common services
 builder.Services.AddScoped<ISystemSettingsService, SystemSettingsService>();
+builder.Services.AddScoped<IFileDocumentService, FileDocumentService>();
+builder.Services.AddScoped<ICaseDeletionService, CaseDeletionService>();
 
 // internal services
 builder.Services.AddScoped<IEmailService, EmailService>();
@@ -118,6 +120,8 @@ builder.Services.AddScoped<IEmailTemplateRenderer, EmailTemplateRenderer>();
 
 // workers
 builder.Services.AddHostedService<NotificationBackgroundService>();
+builder.Services.AddHostedService<CaseDeletionWorker>();
+builder.Services.AddHostedService<AuxLfsSweepWorker>();
 
 
 
