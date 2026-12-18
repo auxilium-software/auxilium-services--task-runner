@@ -5,6 +5,9 @@
 <h1 class="email-heading" style="{{ style_h1 }}">{{ title }}</h1>
 
 <p style="{{ style_p }}">{{ t "Hi {name}," | string.replace "{name}" display_name }}</p>
+{{- if signed_up_themselves }}
+<p style="{{ style_p }}">{{ t "Thanks very much for getting in touch! We're currently operating a waiting list, so please do contact other services in the meantime." }}</p>
+{{- end }}
 <p style="{{ style_p }}">{{ t "An account has been made for you on {instance}. To start using it, set a password." | string.replace "{instance}" instance_name }}</p>
 
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="{{ style_button_table }}">
