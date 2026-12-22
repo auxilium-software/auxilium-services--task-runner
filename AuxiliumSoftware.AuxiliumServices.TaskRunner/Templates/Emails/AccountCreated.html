@@ -1,10 +1,29 @@
-{{-
+{{
+-
     title = t "Set up your account"
     preheader = t "Set a password to start using {instance}." | string.replace "{instance}" instance_name
--}}
+-
+}}
 <h1 class="email-heading" style="{{ style_h1 }}">{{ title }}</h1>
 
 <p style="{{ style_p }}">{{ t "Hi {name}," | string.replace "{name}" display_name }}</p>
+{{- if signed_up_themselves }}
+<p style="{{ style_p }}">{{ t "Thank you for getting in touch with our service. If you are receiving this email, your details and case request have been received. We are currently operating a waiting list, and we will contact you in due course. Please do not make more than one referral, as that may delay your case." }}</p>
+<p style="{{ style_p }}">
+    {{
+-
+        t "We cannot respond urgently, and it may be a number of weeks before you receive a response. In the interim, we would recommend you also seek advice from the {lawworks}, {forces_law}, and your local {citizens_advice} and/or {law_centre}. If you require representation, please contact the charity {advocate}." |
+            string.replace "{lawworks}" ('<a href="https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you" style="' + style_link + '">LawWorks Clinics Network</a>') |
+            string.replace "{forces_law}" ('<a href="https://www.forceslaw.com" style="' + style_link + '">Forces Law</a>') |
+            string.replace "{citizens_advice}" ('<a href="https://www.citizensadvice.org.uk" style="' + style_link + '">Citizens Advice</a>') |
+            string.replace "{law_centre}" ('<a href="https://www.lawcentres.org.uk/get-help" style="' + style_link + '">Law Centre</a>') |
+            string.replace "{advocate}" ('<a href="https://weareadvocate.org.uk/how-our-service-works.html" style="' + style_link + '">Advocate</a>')
+    -
+    }}
+</p>
+<p style="{{ style_p }}">{{ t "Please do not ask a court or tribunal to delay your case for you to seek advice from our service, as we may not be able to assist in all cases." }}</p>
+<p style="{{ style_p }}">{{ t "We look forward to speaking to you." }}</p>
+{{- end }}
 <p style="{{ style_p }}">{{ t "An account has been made for you on {instance}. To start using it, set a password." | string.replace "{instance}" instance_name }}</p>
 
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="{{ style_button_table }}">

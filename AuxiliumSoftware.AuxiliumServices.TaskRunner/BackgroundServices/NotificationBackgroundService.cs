@@ -169,7 +169,8 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices
         }
 
         private async Task HandleSendEmailAsync(
-            string? rabbitMessageId, string json, EmailQueueMessage message, CancellationToken cancellationToken)
+            string? rabbitMessageId, string json, EmailQueueMessage message, CancellationToken cancellationToken
+        )
         {
             using var scope = _scopeFactory.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<AuxiliumDbContext>();
@@ -191,6 +192,9 @@ namespace AuxiliumSoftware.AuxiliumServices.TaskRunner.BackgroundServices
 
             var locale = targetUser.LanguagePreference ?? "en-GB";
             message.TemplateData.TryAdd("display_name", targetUser.FullName ?? targetUser.EmailAddress);
+            // accounts made through the sign-up form are recorded as created by the user themselves
+            if (targetUser.CreatedByUserId == targetUser.Id)
+                message.TemplateData.TryAdd("signed_up_themselves", "true");
             await AddBrandingAsync(systemSettings, message.TemplateData, cancellationToken);
 
             var htmlBody = templateRenderer.Render(message.TemplateName, locale, message.TemplateData);

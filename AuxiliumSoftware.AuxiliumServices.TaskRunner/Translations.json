@@ -23,6 +23,18 @@
   "Hi {name},": {
     "cy-GB": ""
   },
+  "Thank you for getting in touch with our service. If you are receiving this email, your details and case request have been received. We are currently operating a waiting list, and we will contact you in due course. Please do not make more than one referral, as that may delay your case.": {
+    "cy-GB": ""
+  },
+  "We cannot respond urgently, and it may be a number of weeks before you receive a response. In the interim, we would recommend you also seek advice from the {lawworks}, {forces_law}, and your local {citizens_advice} and/or {law_centre}. If you require representation, please contact the charity {advocate}.": {
+    "cy-GB": ""
+  },
+  "Please do not ask a court or tribunal to delay your case for you to seek advice from our service, as we may not be able to assist in all cases.": {
+    "cy-GB": ""
+  },
+  "We look forward to speaking to you.": {
+    "cy-GB": ""
+  },
   "An account has been made for you on {instance}. To start using it, set a password.": {
     "cy-GB": ""
   },
